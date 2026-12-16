@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LAKSHMI MART - Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff5f5}
+.top{text-align:center;padding:10px;font-size:22px;font-weight:bold;color:#4a000e}
+.admin-bar{background:linear-gradient(180deg,#d6336c,#800020,#4a000e);padding:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.admin-bar img{width:90px;height:90px;object-fit:cover;border-radius:8px;border:2px solid white}
+.admin-bar button{background:linear-gradient(180deg,#ff4d6d,#800020);color:white;border:none;padding:10px 12px;border-radius:5px;font-weight:bold;cursor:pointer}
+.profile{text-align:center;color:white;font-size:14px;margin-top:5px}
+h2{text-align:center;color:#1a7a2e;font-size:28px;margin:20px}
+table{width:85%;margin:0 auto;border-collapse:collapse;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+th{background:#00a8e8;color:white;padding:12px;border:1px solid #fff}
+td{background:#6c757d;color:white;padding:12px;text-align:center;border:1px solid #fff}
+td button{background:none;border:none;cursor:pointer;font-size:18px}
+#formBox{display:none;width:85%;margin:20px auto;background:white;padding:20px;border-radius:12px}
+#formBox input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+#formBox button{background:#800020;color:white;padding:10px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+footer{background:#00a8e8;color:white;padding:10px;margin-top:30px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top">Manage Details</div>
+<div class="admin-bar">
+<div><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=200"><div class="profile">Seema<br>Admin</div></div>
+<button onclick="showSection('insert')">Insert Products</button>
+<button onclick="showSection('view')">View Products</button>
+<button onclick="showSection('insert')">Insert Categories</button>
+<button onclick="showSection('view')">View Categories</button>
+<button onclick="showSection('insert')">Insert Brands</button>
+<button onclick="showSection('view')">View Brands</button>
+<button onclick="showSection('orders')">All Orders</button>
+<button onclick="showSection('orders')">All Payments</button>
+<button onclick="showSection('users')">List Users</button>
+<button onclick="logoutAdmin()">Logout</button>
+</div>
+<h2 id="pageTitle">All Orders</h2>
+<div id="formBox">
+<h3 id="formTitle">Insert Product</h3>
+<input id="pName" placeholder="Product Name - ex: Fresh Apple">
+<input id="pPrice" placeholder="Price - ex: 200" type="number">
+<button onclick="addProduct()">Save Product</button>
+<p id="formMsg" style="color:green;font-weight:bold;margin-top:10px"></p>
+</div>
+<table id="ordersTable">
+<thead><tr><th>Sl no</th><th>Due amount</th><th>Invoice number</th><th>Total products</th><th>Order date</th><th>Status</th><th>Delete</th></tr></thead>
+<tbody id="ordersBody"></tbody>
+</table>
+<div id="usersBox" style="display:none;width:85%;margin:0 auto;background:white;padding:20px;border-radius:12px">
+<h3>List Users</h3><p>1. Seema - seema@gmail.com</p><p>2. Lakshmi - lakshmi@gmail.com</p><p>3. Priya - priya@gmail.com</p>
+</div>
+<footer>All rights reserved © - Designed by LAKSHMI MART - 2024</footer>
+<script>
+let orders=[{amt:1500,inv:"1217146016",total:1,date:"2022-02-28 10:03:15",status:"Complete"},{amt:1600,inv:"1363573915",total:3,date:"2022-02-28 10:04:13",status:"pending"},{amt:400,inv:"927892728",total:1,date:"2022-02-28 10:04:58",status:"pending"},{amt:900,inv:"791945747",total:2,date:"2022-02-28 10:07:30",status:"pending"}];
+function renderOrders(){let h="";orders.forEach((o,i)=>{h+=`<tr><td>${i+1}</td><td>${o.amt}</td><td>${o.inv}</td><td>${o.total}</td><td>${o.date}</td><td onclick="toggleStatus(${i})" style="cursor:pointer;text-decoration:underline">${o.status}</td><td><button onclick="deleteOrder(${i})">🗑️</button></td></tr>`;});document.getElementById('ordersBody').innerHTML=h;}
+function deleteOrder(i){if(confirm("Delete pannava da?")){orders.splice(i,1);renderOrders();}}
+function toggleStatus(i){orders[i].status=orders[i].status=="pending"?"Complete":"pending";renderOrders();}
+function showSection(type){document.getElementById('formBox').style.display='none';document.getElementById('ordersTable').style.display='none';document.getElementById('usersBox').style.display='none';if(type=='insert'){document.getElementById('formBox').style.display='block';document.getElementById('pageTitle').innerText="Insert Products";}if(type=='view'){document.getElementById('formBox').style.display='block';document.getElementById('pageTitle').innerText="View Products";}if(type=='orders'){document.getElementById('ordersTable').style.display='table';document.getElementById('pageTitle').innerText="All Orders";}if(type=='users'){document.getElementById('usersBox').style.display='block';document.getElementById('pageTitle').innerText="List Users";}}
+function addProduct(){let n=document.getElementById('pName').value;let p=document.getElementById('pPrice').value;if(!n||!p){alert("Name + Price fill pannu da!");return;}document.getElementById('formMsg').innerText=n+" - "+p+"/- Save aayiduchu da! 🎉";document.getElementById('pName').value="";document.getElementById('pPrice').value="";}
+function logoutAdmin(){alert("Admin Logout aayiduchu da!");window.location.href="index.html";}
+renderOrders();
+</script>
+</body>
+</html>

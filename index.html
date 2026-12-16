@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LAKSHMI MART</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2}
+nav{background:linear-gradient(180deg,#d6336c,#800020,#4a000e);padding:15px 30px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{color:white;font-size:26px;font-weight:900;line-height:1;cursor:pointer}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold;font-size:15px;cursor:pointer}
+.banner{margin:20px 40px;background:linear-gradient(135deg,#c9184a,#590d22);border-radius:12px;padding:50px;text-align:center;color:white}
+.banner h1{font-size:60px}
+.banner p{font-size:18px;margin-top:10px}
+h2{text-align:center;color:#4a000e;font-size:30px;margin-top:10px}
+.sub{text-align:center;margin:5px}
+.products{display:flex;gap:20px;justify-content:center;padding:20px;flex-wrap:wrap}
+.card{background:white;width:260px;padding:20px;text-align:center;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.card img{width:100%;height:200px;object-fit:contain}
+.card h3{color:#4a000e;margin:10px 0 5px}
+.price{font-size:22px;font-weight:bold}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.btns button{background:linear-gradient(180deg,#b5173f,#5c0011);color:white;border:none;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+#cartBox{display:none;position:fixed;right:20px;top:70px;background:white;width:320px;padding:20px;border-radius:12px;box-shadow:0 0 20px rgba(0,0,0,.3);z-index:200}
+#loginBox{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;width:340px;padding:25px;border-radius:15px;box-shadow:0 0 30px rgba(0,0,0,.4);z-index:300;text-align:center}
+#loginBox input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+#loginBox button{width:100%;padding:11px;background:linear-gradient(180deg,#b5173f,#5c0011);color:white;border:none;border-radius:8px;font-weight:bold;margin-top:8px;cursor:pointer}
+#contactBox{display:none;margin:20px 40px;background:white;padding:20px;border-radius:12px;text-align:center}
+footer{background:#2b0007;color:white;text-align:center;padding:15px;margin-top:10px}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo" onclick="goHome()">🛍️ LAKSHMI<br>MART</div>
+<div>
+<a onclick="goHome()">Home</a>
+<a onclick="goProducts()">Products</a>
+<a onclick="openLogin()">My Account</a>
+<a onclick="showContact()">Contact</a>
+<a onclick="toggleCart()">Cart 🛒 (<span id="cartCount">0</span>)</a>
+<a href="admin.html">Admin</a>
+<a id="userName" onclick="openLogin()" style="color:#ffd6e0">Login</a>
+</div>
+</nav>
+<div class="banner"><h1>LAKSHMI MART</h1><p>Fresh • Quality • Best Price — Your Home Store!</p><p id="welcomeMsg" style="margin-top:12px;font-weight:bold"></p></div>
+<div id="loginBox">
+<h2 style="color:#800020">LAKSHMI MART</h2>
+<p>Login / Create Account</p>
+<input id="nameInput" type="text" placeholder="Your Name">
+<input id="emailInput" type="email" placeholder="Email">
+<input id="passInput" type="password" placeholder="Password">
+<button onclick="createAccount()">Create Account</button>
+<button onclick="loginAccount()" style="background:#2b0007">Login</button>
+<button onclick="logout()" style="background:#eee;color:#333">Logout</button>
+<button onclick="closeLogin()" style="background:#eee;color:#333">Close</button>
+<p id="loginMsg" style="margin-top:10px;color:green;font-weight:bold"></p>
+</div>
+<div id="cartBox">
+<h3>🛒 Your Cart</h3>
+<div id="cartItems"><p>Cart is Empty!</p></div>
+<p><b>Total: <span id="cartTotal">0</span>/-</b></p>
+<button onclick="checkout()" style="background:#800020;color:white;padding:10px;width:100%;border:none;border-radius:8px;font-weight:bold">Checkout</button>
+<button onclick="toggleCart()" style="margin-top:8px;width:100%;padding:8px;border:none;background:#eee;border-radius:8px">Close</button>
+</div>
+<div id="contactBox"><h2>Contact Us</h2><p>📞 98765 43210<br>📧 lakshmimart@gmail.com<br>📍 Coimbatore, Tamil Nadu</p><button onclick="hideContact()" style="margin-top:10px;padding:8px 15px;background:#800020;color:white;border:none;border-radius:8px">Close</button></div>
+<h2 id="products">Featured Products</h2>
+<p class="sub">Handpicked fresh items just for you</p>
+<div class="products">
+<div class="card"><img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400"><h3>Fresh Apple</h3><p class="price">200/-</p><div class="btns"><button onclick="addToCart('Fresh Apple',200)">Add to Cart</button><button onclick="viewMore('Fresh Apple','Fresh and juicy apple')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400"><h3>Fresh Mango</h3><p class="price">500/-</p><div class="btns"><button onclick="addToCart('Fresh Mango',500)">Add to Cart</button><button onclick="viewMore('Fresh Mango','Sweet Salem mango')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400"><h3>Supercool Frocks</h3><p class="price">500/-</p><div class="btns"><button onclick="addToCart('Supercool Frocks',500)">Add to Cart</button><button onclick="viewMore('Supercool Frocks','Soft cotton frocks')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3>Torn Jeans</h3><p class="price">700/-</p><div class="btns"><button onclick="addToCart('Torn Jeans',700)">Add to Cart</button><button onclick="viewMore('Torn Jeans','Trendy torn jeans')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400"><h3>Fresh Banana</h3><p class="price">60/-</p><div class="btns"><button onclick="addToCart('Fresh Banana',60)">Add to Cart</button><button onclick="viewMore('Fresh Banana','Sweet banana, 1 dozen')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400"><h3>Fresh Orange</h3><p class="price">120/-</p><div class="btns"><button onclick="addToCart('Fresh Orange',120)">Add to Cart</button><button onclick="viewMore('Fresh Orange','Juicy orange from Nagpur')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=400"><h3>Fresh Grapes</h3><p class="price">150/-</p><div class="btns"><button onclick="addToCart('Fresh Grapes',150)">Add to Cart</button><button onclick="viewMore('Fresh Grapes','Fresh green grapes')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400"><h3>Fresh Milk</h3><p class="price">50/-</p><div class="btns"><button onclick="addToCart('Fresh Milk',50)">Add to Cart</button><button onclick="viewMore('Fresh Milk','Pure cow milk 1 Litre')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400"><h3>Basmati Rice</h3><p class="price">350/-</p><div class="btns"><button onclick="addToCart('Basmati Rice',350)">Add to Cart</button><button onclick="viewMore('Basmati Rice','Premium basmati rice 5kg')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3>White T-Shirt</h3><p class="price">299/-</p><div class="btns"><button onclick="addToCart('White T-Shirt',299)">Add to Cart</button><button onclick="viewMore('White T-Shirt','Soft cotton t-shirt')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400"><h3>Silk Saree</h3><p class="price">1500/-</p><div class="btns"><button onclick="addToCart('Silk Saree',1500)">Add to Cart</button><button onclick="viewMore('Silk Saree','Beautiful Kanchipuram silk saree')">View More</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"><h3>Sports Shoes</h3><p class="price">999/-</p><div class="btns"><button onclick="addToCart('Sports Shoes',999)">Add to Cart</button><button onclick="viewMore('Sports Shoes','Comfortable sports shoes')">View More</button></div></div>
+</div>
+<footer>© 2024 LAKSHMI MART • Free Shipping Above 1000/-</footer>
+<script>
+let cart=[];let currentUser=localStorage.getItem('lakshmi_user')||"";updateUserUI();
+function openLogin(){document.getElementById('loginBox').style.display='block';}
+function closeLogin(){document.getElementById('loginBox').style.display='none';}
+function createAccount(){let name=document.getElementById('nameInput').value;let email=document.getElementById('emailInput').value;let pass=document.getElementById('passInput').value;if(!name||!email||!pass){alert("Please Fill All Fields!");return;}localStorage.setItem('lakshmi_email',email);localStorage.setItem('lakshmi_pass',pass);localStorage.setItem('lakshmi_name',name);localStorage.setItem('lakshmi_user',name);currentUser=name;updateUserUI();document.getElementById('loginMsg').innerText="Account Created Successfully! Welcome "+name+"! 🎉";}
+function loginAccount(){let email=document.getElementById('emailInput').value;let pass=document.getElementById('passInput').value;let savedEmail=localStorage.getItem('lakshmi_email');let savedPass=localStorage.getItem('lakshmi_pass');let savedName=localStorage.getItem('lakshmi_name');if(email==savedEmail&&pass==savedPass){localStorage.setItem('lakshmi_user',savedName);currentUser=savedName;updateUserUI();document.getElementById('loginMsg').innerText="Login Success! Welcome "+savedName+"! 🎉";setTimeout(closeLogin,1000);}else{alert("Incorrect Email / Password! Please Create Account First!");}}
+function logout(){localStorage.removeItem('lakshmi_user');currentUser="";updateUserUI();document.getElementById('loginMsg').innerText="Logged Out Successfully!";}
+function updateUserUI(){if(currentUser){document.getElementById('userName').innerText="Hi, "+currentUser+" 👋";document.getElementById('welcomeMsg').innerText="Welcome "+currentUser+"! Happy Shopping! 🛍️";}else{document.getElementById('userName').innerText="Login";document.getElementById('welcomeMsg').innerText="";}}
+function addToCart(name,price){if(!currentUser){alert("Please Login First!");openLogin();return;}cart.push({name,price});document.getElementById('cartCount').innerText=cart.length;updateCart();alert(name+" Added to Cart! 🔥");toggleCartShow();}
+function updateCart(){let html="";let total=0;if(cart.length==0)html="<p>Cart is Empty!</p>";cart.forEach((item,i)=>{html+=`<p>${i+1}. ${item.name} - ${item.price}/- <button onclick="removeItem(${i})" style="float:right">❌</button></p>`;total+=item.price;});document.getElementById('cartItems').innerHTML=html;document.getElementById('cartTotal').innerText=total;}
+function removeItem(i){cart.splice(i,1);document.getElementById('cartCount').innerText=cart.length;updateCart();}
+function toggleCart(){let b=document.getElementById('cartBox');b.style.display=b.style.display=='block'?'none':'block';}
+function toggleCartShow(){document.getElementById('cartBox').style.display='block';}
+function checkout(){if(cart.length==0){alert("Cart is Empty!");return;}alert("Order Placed Successfully "+currentUser+"! Total: "+document.getElementById('cartTotal').innerText+"/- 🎉");cart=[];document.getElementById('cartCount').innerText=0;updateCart();toggleCart();}
+function goHome(){window.scrollTo({top:0,behavior:'smooth'});}
+function goProducts(){document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+function viewMore(n,d){alert(n+"\n\n"+d);}
+function showContact(){document.getElementById('contactBox').style.display='block';document.getElementById('contactBox').scrollIntoView({behavior:'smooth'});}
+function hideContact(){document.getElementById('contactBox').style.display='none';}
+</script>
+</body>
+</html>
